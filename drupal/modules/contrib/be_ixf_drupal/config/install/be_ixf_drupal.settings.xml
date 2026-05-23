@@ -1,0 +1,6 @@
+capsule_mode: 'REMOTE_PROD_CAPSULE_MODE'
+enable_storage_capsule: false
+api_endpoint: 'https://ixfd-api.bc0a.com'
+account_id: 'f00000000000000'
+block_cache_max_age: 3600
+canonical_host: ''

@@ -1,0 +1,99 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Landing Page";
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">ASP.NET Core MVC</p>
+        <h1>Build reliable web experiences inside the training stack.</h1>
+        <p class="subtitle">
+            A polished MVC landing page for the local Docker environment, with quick links to the
+            services running beside this app.
+        </p>
+        <div class="hero-actions">
+            <a class="button primary" href="#stack">
+                Explore stack
+                <span aria-hidden="true">-&gt;</span>
+            </a>
+            <a class="button secondary" href="http://localhost:8083">
+                Open Magento
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-panel" aria-label="MVC application summary">
+        <div class="panel-header">
+            <span>Container</span>
+            <strong>Live on :5000</strong>
+        </div>
+        <div class="metrics">
+            <div>
+                <span>Runtime</span>
+                <strong>.NET 8</strong>
+            </div>
+            <div>
+                <span>Pattern</span>
+                <strong>MVC</strong>
+            </div>
+        </div>
+        <ul class="check-list">
+            <li><span aria-hidden="true">✓</span> Razor views for server-rendered pages</li>
+            <li><span aria-hidden="true">✓</span> Docker Compose networking with the full stack</li>
+            <li><span aria-hidden="true">✓</span> Live development mounted from your workspace</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section" id="stack">
+    <div class="section-heading">
+        <p class="eyebrow">Connected services</p>
+        <h2>One local workspace, multiple platforms.</h2>
+    </div>
+
+    <div class="card-grid">
+        <a class="card" href="http://localhost:3000">
+            <span class="card-icon">R</span>
+            <div>
+                <h3>React</h3>
+                <p>localhost:3000</p>
+            </div>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+        </a>
+        <a class="card" href="http://localhost:8081">
+            <span class="card-icon">W</span>
+            <div>
+                <h3>WordPress</h3>
+                <p>localhost:8081</p>
+            </div>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+        </a>
+        <a class="card" href="http://localhost:8082">
+            <span class="card-icon">U</span>
+            <div>
+                <h3>Umbraco</h3>
+                <p>localhost:8082</p>
+            </div>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+        </a>
+        <a class="card" href="http://localhost:8083">
+            <span class="card-icon">M</span>
+            <div>
+                <h3>Magento</h3>
+                <p>localhost:8083</p>
+            </div>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+        </a>
+    </div>
+</section>
+
+<section class="feature-band" id="features">
+    <div>
+        <p class="eyebrow">Training ready</p>
+        <h2>Use MVC for structured server-rendered workflows.</h2>
+    </div>
+    <p>
+        Pair this app with React, Magento, WordPress, and Umbraco to practice routing,
+        templates, integrations, and deployment behavior in one Docker Compose project.
+    </p>
+</section>

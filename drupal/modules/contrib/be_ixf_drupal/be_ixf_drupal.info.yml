@@ -1,0 +1,32 @@
+name: BrightEdge IX Foundation Module
+package: BrightEdge
+description: Module for integration with BrightEdge IX Foundation
+type: module
+configure: brightedge.admin_form
+# updated to support drupla 10 - 10 added
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+
+# Information added by Drupal.org packaging script on 2022-07-21
+# version: '8.x-5.6'
+# project: 'be_ixf_drupal'
+# datestamp: 1658425188
+
+# Information added by Drupal.org packaging script on 2023-06-23
+# version: '8.x-5.7'
+# project: 'be_ixf_drupal'
+# datestamp: 1687543604
+
+# Information added by Drupal.org packaging script on 2024-09-18
+# version: '8.x-5.8'
+# project: 'be_ixf_drupal'
+# datestamp: 1726684483
+
+# Information added by Drupal.org packaging script on 2025-03-24
+# version: '8.x-5.9'
+# project: 'be_ixf_drupal'
+# datestamp: 1742832837
+
+# Information added by Drupal.org packaging script on 2025-11-11
+version: '8.x-5.10'
+project: 'be_ixf_drupal'
+datestamp: 1762855659

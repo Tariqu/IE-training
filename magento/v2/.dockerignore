@@ -1,0 +1,11 @@
+var/
+generated/
+pub/static/
+pub/media/
+magento-temp/
+node_modules/
+.git/
+*.log
+*.err
+app/etc/env.php
+app/etc/env.php.bak-*

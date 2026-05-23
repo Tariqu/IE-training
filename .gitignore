@@ -1,0 +1,62 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node / React
+node_modules/
+react/vite/node_modules/
+react/vite/dist/
+
+# .NET
+dotnet-mvc/v8/bin/
+dotnet-mvc/v8/obj/
+umbraco/v14/bin/
+umbraco/v14/obj/
+
+# Java / Maven
+java/spring-boot/target/
+
+# Umbraco runtime data
+umbraco/data/**/*.db
+umbraco/data/**/*.db-shm
+umbraco/data/**/*.db-wal
+umbraco/data/TEMP/
+umbraco/v14/umbraco/Data/
+umbraco/v14/umbraco/Logs/
+umbraco/v14/wwwroot/media/
+
+# WordPress runtime/dependencies
+wordpress/uploads/
+
+# Drupal runtime files are persisted in Docker volumes, but keep local noise out.
+drupal/sites/
+
+# Magento generated files and secrets
+magento/v2/auth.json
+magento/v2/vendor/
+magento/v2/dev/
+magento/v2/lib/
+magento/v2/setup/
+magento/v2/phpserver/
+magento/v2/generated/
+magento/v2/var/
+magento/v2/pub/static/*
+!magento/v2/pub/static/.htaccess
+magento/v2/pub/media/
+magento/v2/app/etc/env.php
+magento/v2/app/etc/env.php.bak*
+magento/v2/build.err
+
+# Local environment files
+.env
+.env.*
+!.env.example

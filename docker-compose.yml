@@ -1,0 +1,198 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: autopilot-mysql
+    command: --log-bin-trust-function-creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: autopilot_root
+      MYSQL_DATABASE: autopilot_shared
+      MYSQL_USER: autopilot
+      MYSQL_PASSWORD: autopilot_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - appnet
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  opensearch:
+    image: opensearchproject/opensearch:2.12.0
+    container_name: autopilot-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  wordpress:
+    image: wordpress:latest
+    container_name: autopilot-wordpress
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_USER: autopilot
+      WORDPRESS_DB_PASSWORD: autopilot_pass
+      WORDPRESS_DB_NAME: wordpress_db
+    volumes:
+      - wordpress_data:/var/www/html        # persists WordPress files
+      - ./wordpress/themes:/var/www/html/wp-content/themes      # edit themes locally
+      - ./wordpress/plugins:/var/www/html/wp-content/plugins    # edit plugins locally
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  drupal:
+    image: drupal:11-apache
+    container_name: autopilot-drupal
+    ports:
+      - "8084:80"
+    volumes:
+      - drupal_sites:/var/www/html/sites
+      - ./drupal/modules:/var/www/html/modules
+      - ./drupal/themes:/var/www/html/themes
+      - ./drupal/profiles:/var/www/html/profiles
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  webapp:
+    build:
+      context: ./dotnet-mvc/v8
+      dockerfile: Dockerfile
+    container_name: mymvcapp
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - DOTNET_WATCH_SUPPRESS_BROWSER_REFRESH=0
+    volumes:
+      - ./dotnet-mvc/v8:/app/src
+    restart: unless-stopped
+    networks:
+      - appnet
+
+  reactapp:
+    build:
+      context: ./react/vite
+      dockerfile: Dockerfile
+    container_name: autopilot-react
+    ports:
+      - "3000:5173"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./react/vite:/app
+      - react_node_modules:/app/node_modules
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  springboot:
+    build:
+      context: ./java/spring-boot
+      dockerfile: Dockerfile
+    container_name: autopilot-springboot
+    ports:
+      - "8085:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    volumes:
+      - ./java/spring-boot:/app
+      - springboot_maven_repo:/root/.m2
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  # ---- NEW ----
+  umbraco:
+    build:
+      context: ./umbraco/v14
+      dockerfile: Dockerfile
+    container_name: autopilot-umbraco
+    ports:
+      - "8082:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+    volumes:
+      - ./umbraco/v14:/src
+      - ./umbraco/data:/src/umbraco/Data
+      - umbraco_media:/src/wwwroot/media
+      - umbraco_logs:/src/umbraco/Logs
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  magento:
+    build:
+      context: ./magento/v2
+      dockerfile: Dockerfile
+    container_name: autopilot-magento
+    ports:
+      - "8083:80"
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    volumes:
+      - ./magento/v2/app/etc/env.php:/var/www/html/app/etc/env.php
+      - magento_var:/var/www/html/var
+      - magento_generated:/var/www/html/generated
+      - magento_static:/var/www/html/pub/static
+      - ./magento/v2/pub/static/.htaccess:/var/www/html/pub/static/.htaccess:ro
+      - magento_media:/var/www/html/pub/media
+      - magento_data:/var/lib/magento
+      - ./magento/v2/auth.json:/root/.composer/auth.json:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - appnet
+    restart: unless-stopped
+    command: >
+      bash -lc "mkdir -p var generated pub/static pub/media
+      && chown -R www-data:www-data var generated pub/media
+      && chown www-data:www-data pub/static
+      && find pub/static -mindepth 1 ! -name .htaccess -exec chown -R www-data:www-data {} +
+      && chmod -R ug+rwX var generated pub/media
+      && chmod ug+rwX pub/static
+      && find pub/static -mindepth 1 ! -name .htaccess -exec chmod -R ug+rwX {} +
+      && apache2-foreground"
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  opensearch_data:
+  wordpress_data:
+  drupal_sites:
+  umbraco_media:
+  umbraco_logs:
+  umbraco_data:
+  magento_data:
+  magento_var:
+  magento_generated:
+  magento_static:
+  magento_media:
+  react_node_modules:
+  springboot_maven_repo:

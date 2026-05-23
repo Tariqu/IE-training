@@ -1,0 +1,21 @@
+{
+  "sections": [
+    {
+      "alias": "brightEdge",
+      "name": "Bright Edge"
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/BrightEdge/js/brightedge.controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/BrightEdge/css/brightedge.css"
+  ],
+  "dashboards": [
+    {
+      "alias": "brightEdgeDashboard",
+      "sections": [ "brightEdge" ],
+      "view": "~/App_Plugins/BrightEdge/views/brightedge.html"
+    }
+  ]
+}

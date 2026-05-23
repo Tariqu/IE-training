@@ -1,0 +1,22 @@
+services:
+  # Services.
+
+  brightedge.response_headers:
+    class: '\Drupal\be_ixf_drupal\EventSubscriber\RedirectHTTPHeaders'
+    arguments:
+      - '@current_route_match'    # Correct service to get the RouteMatchInterface
+      - '@config.factory'          # Injecting the ConfigFactory
+      - '@cache.default'           # Injecting the Cache service
+      - '@brightedge.request'      # Injecting the custom brightedge.request service
+
+    tags:
+      - { name: 'event_subscriber' }
+
+  brightedge.factory:
+    class: Drupal\be_ixf_drupal\Factory\BrightEdgeFactory
+    arguments: ['@config.factory']
+
+  brightedge.request:
+    class: BrightEdge\BEIXFClientInterface
+    factory: ['@brightedge.factory', 'createRequest']
+    arguments: ['@config.factory', '@http_client']

@@ -1,0 +1,74 @@
+<?php
+
+/**
+ * @file
+ * Used to add getHead on head and render the custom theme template.
+ *
+ * Provides functionality for the BE IXF Drupal module, integrating with the BrightEdge platform to enhance SEO capabilities and manage related content, including theme hooks and page attachments relevant to BrightEdge integration.
+ *
+ */
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * Denotes that the constant value for other.
+ */
+const OTHER_BODY_TYPE = "Other";
+const TYPE = '#type';
+const TITLE = '#title';
+const DESCRIPTION = '#description';
+const CAPSULE_MODE = 'capsule_mode';
+const DEFAULT_VALUE = '#default_value';
+const ACCOUNT_ID = 'account_id';
+const BE_IXF_DRUPAL = 'be_ixf_drupal.settings';
+const API_ENDPOINT = 'api_endpoint';
+const CANONICAL_HOST = 'canonical_host';
+const BLOCK_CACHE_MAX_AGE = 'block_cache_max_age';
+const TEXTFIELD = 'textfield';
+const BODY_TYPE = 'body_type';
+const FEATURED_GROUP = 'featured_group';
+const BODY_OPEN = 'body_open';
+const PROTOCOL = 'protocol';
+const ENABLE_STORAGE_CAPSULE = 'enable_storage_capsule';
+
+/**
+ * Implements hook_theme().
+ */
+
+function be_ixf_drupal_theme() {
+  return [
+    'ixf_block' => [
+      'variables' => ['body_string' => NULL],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+
+function be_ixf_drupal_page_attachments(array &$page) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  //if (isset($node)) {
+    $description = [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'be:drupal',
+        'content' => '1.3.7',
+      ],
+    ];
+    $page['#attached']['html_head'][] = [$description, 'description'];
+    $be_ixf_client = \Drupal::service("brightedge.request")->getClient();
+
+    // Attaching the getHeadOpen string on the <head>.
+    $head = $be_ixf_client->getHeadOpen();
+    $page['#attached']['html_head'][] = [
+      [
+        '#type' => 'markup',
+        '#markup' => Markup::create($head),
+        '#suffix' => "\n",
+      ],
+      'headscript',
+    ];
+  //}
+}

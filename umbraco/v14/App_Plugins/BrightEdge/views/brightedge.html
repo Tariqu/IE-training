@@ -1,0 +1,213 @@
+<div class="umb-panel umb-editor-wrapper" ng-controller="BrightEdgeController">
+    <form name="sdkForm" class="userProfileForm" ng-submit="SaveConfig()">
+        <div data-element="editor-header" class="umb-editor-header">
+            <div class="flex items-center" style="height: 100%;" aria-hidden="false">
+                <div class="flex items-center" style="flex: 1;">
+                    <div id="nameField" class="umb-editor-header__name-and-description" style="flex: 1 1 auto;">
+                        <h1 class="umb-panel-header-name" id="editor-headline-58" title="">BrightEdge Autopiolet Umbraco Plugin Settings</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-element="editor-container" class="umb-editor-container umb-panel-body umb-scrollable row-fluid">
+            <div class="umb-pane">
+                <div class="umb-pane-content">
+                    <div class="umb-user-details-view-wrapper" style="padding: 0;">
+                        <div class="umb-editor-sub-views">
+                            <div id="sub-view-0" class="umb-editor-sub-view sub-view-User">
+                                <div class="umb-editor-sub-view__content">
+                                    <div class="umb-user-details-details">
+                                        <div class="umb-user-details-details__main-content">
+                                            <div class="umb-box">
+                                                <div class="umb-box-header plugin-header" title-key="user_profile">
+                                                    <div class="umb-box-header-title">General Settings</div>
+                                                </div>
+                                                <div class="block-form umb-box-content">
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="status">
+                                                                    <span>Status</span>
+                                                                    <span>
+                                                                        <strong class="umb-control-required">*</strong>
+                                                                    </span>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.status" value="enabled"> Enabled</label>
+                                                                        <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.status" value="disabled"> Disabled</label>
+                                                                        <span ng-show="sdkForm.status.$touched && sdkForm.status.$error.required">Status is required</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="accountId">
+                                                                    <span>Account ID</span>
+                                                                    <span>
+                                                                        <strong class="umb-control-required">*</strong>
+                                                                    </span>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <input type="text" id="accountId" class="input-block-level" ng-model="config.accountId" required>
+                                                                        <span ng-show="sdkForm.accountId.$touched && sdkForm.accountId.$error.required">Account ID is required</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="apiEndpoint">
+                                                                    <span>API Endpoint</span>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <input type="text" id="apiEndpoint" class="input-block-level" ng-model="config.apiEndpoint">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="canonicalHost">
+                                                                    <span>Canonical Host</span>
+                                                                    <small>Example: Localhost</small>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <input type="text" id="canonicalHost" class="input-block-level" ng-model="config.canonicalHost">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label">Protocol</label>
+                                                                <div class="controls">
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.protocol" value="HTTPS"> HTTPS</label>
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.protocol" value="HTTP"> HTTP</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="urlParameterWhiteList">
+                                                                    <span>URL Parameter WhiteList</span>
+                                                                    <small>Default: <code>ixf</code></small>
+                                                                    <small>By default, all URL parameters are ignored. If you have URL parameters that add value to page content. Add then to the config value separated by the pipe character (|).</small>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <input type="text" id="urlParameterWhiteList" class="input-block-level" ng-model="config.urlParameterWhiteList">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label">Homepage</label>
+                                                                <div class="controls">
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.homepage" value="exclude"> Exclude</label>
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.homepage" value="include"> Include</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="umb-box">
+                                                <div class="umb-box-header plugin-header" title-key="user_profile">
+                                                    <div class="umb-box-header-title">Links Settings</div>
+                                                    <small>Body Open will insert the link block into specific div tag you add on the pages.</small>
+                                                </div>
+                                                <div class="block-form umb-box-content">
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label">Body Type</label>
+                                                                <div class="controls">
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.bodyType" value="body_open"> body_open</label>
+                                                                    <label class="plugin-raidio-label"><input type="radio" class="plugin-raidio" ng-model="config.bodyType" value="body_1"> body_1</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="integrationStrategy">
+                                                                    <span>Integration Strategy</span>
+                                                                    <span>
+                                                                        <strong class="umb-control-required">*</strong>
+                                                                    </span>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <select class="input-block-level" id="integrationStrategy" ng-model="config.integrationStrategy" required>
+                                                                            <option value="" disabled selected>Select integration strategy</option>
+                                                                            <option value="1">Above Footer</option>
+                                                                            <option value="2">Below Footer</option>
+                                                                            <option value="3">First Element of Footer</option>
+                                                                            <option value="4">Custom</option>
+                                                                        </select>
+                                                                        <span ng-show="sdkForm.integrationStrategy.$touched && sdkForm.integrationStrategy.$error.required">Integration Strategy is required</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="umb-property">
+                                                        <div class="control-group umb-control-group">
+                                                            <div class="umb-el-wrap">
+                                                                <label class="control-label" for="blockHtmlTag">
+                                                                    <span>Block Html Tag</span>
+                                                                </label>
+                                                                <div class="controls">
+                                                                    <div>
+                                                                        <input type="text" id="blockHtmlTag" class="input-block-level" ng-model="config.blockHtmlTag">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="umb-editor-footer">
+            <div class="umb-editor-footer-content">
+                <div class="umb-editor-footer-content__left-side">
+                    <ul class="umb-breadcrumbs">
+                        <li class="umb-breadcrumbs__ancestor">
+                            <a href="#/brightEdge" class="umb-breadcrumbs__ancestor-link">Bright Edge</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="umb-editor-footer-content__right-side">
+                    <button type="submit" class="btn umb-button__button btn-success umb-button-- umb-outline" ng-disabled="sdkForm.$invalid">Save</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
